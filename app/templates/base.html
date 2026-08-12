@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="referrer" content="no-referrer">
+  <title>{% block title %}Pomodoro{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% if show_nav | default(true) %}
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">Pomodoro</span>
+      <nav class="nav" aria-label="Main">
+        <a href="{{ url_for('main.timer_page') }}"
+           {% if active == 'timer' %}aria-current="page"{% endif %}>Timer</a>
+        <a href="{{ url_for('main.dashboard_page') }}"
+           {% if active == 'dashboard' %}aria-current="page"{% endif %}>Analytics</a>
+      </nav>
+      <form class="logout-form" method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-neutral btn-sm">Log out</button>
+      </form>
+    </div>
+  </header>
+  {% endif %}
+
+  <main id="main" class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

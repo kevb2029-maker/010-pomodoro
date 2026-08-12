@@ -1,0 +1,13 @@
+{% set show_nav = false %}
+{% extends "base.html" %}
+{% block title %}{{ code }} · Pomodoro{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <section class="card auth-card">
+    <h1 class="auth-title">{{ code }}</h1>
+    <p class="auth-sub">{{ message }}</p>
+    <a class="btn btn-primary btn-block" href="{{ url_for('main.timer_page') }}">Back to the timer</a>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Analytics · Pomodoro{% endblock %}
+
+{% block content %}
+<div class="dash">
+
+  <div class="dash-head">
+    <h1 class="page-title">Analytics</h1>
+    <p class="page-sub" id="range-note">Focus time recorded against your account.</p>
+  </div>
+
+  {# One filter row, above everything it scopes. Every chart re-renders together. #}
+  <div class="filter-row" role="group" aria-label="Date range">
+    <button type="button" class="chip" data-days="7">7 days</button>
+    <button type="button" class="chip is-active" data-days="30" aria-pressed="true">30 days</button>
+    <button type="button" class="chip" data-days="90">90 days</button>
+    <button type="button" class="chip" data-days="365">1 year</button>
+    <span class="filter-spacer"></span>
+    <span class="tz-note">Times shown in <span id="tz-label">UTC</span></span>
+  </div>
+
+  <section class="kpi-row" aria-label="Headline numbers">
+    <div class="stat-tile">
+      <span class="stat-label">Focus today</span>
+      <span class="stat-value" id="kpi-today">—</span>
+      <span class="stat-delta" id="kpi-today-sub">&nbsp;</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-label">Focus in range</span>
+      <span class="stat-value" id="kpi-range">—</span>
+      <span class="stat-delta" id="kpi-range-sub">&nbsp;</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-label">Completion rate</span>
+      <span class="stat-value" id="kpi-rate">—</span>
+      <span class="stat-delta" id="kpi-rate-sub">&nbsp;</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-label">Current streak</span>
+      <span class="stat-value" id="kpi-streak">—</span>
+      <span class="stat-delta" id="kpi-streak-sub">&nbsp;</span>
+    </div>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="daily-title">
+    <h2 id="daily-title" class="card-title">Focus minutes per day</h2>
+    <p class="card-sub">Includes partial blocks you stopped early, because that time was still spent.</p>
+    <div class="chart-host" id="chart-daily-host">
+      <div class="chart-tooltip" id="tip-daily" role="status" aria-live="polite" hidden></div>
+    </div>
+    <details class="table-view">
+      <summary>Data table</summary>
+      <div class="table-scroll">
+        <table id="table-daily">
+          <caption class="sr-only">Focus minutes and completed blocks per day</caption>
+          <thead><tr><th scope="col">Day</th><th scope="col">Minutes</th><th scope="col">Blocks</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="hourly-title">
+    <h2 id="hourly-title" class="card-title">When you focus</h2>
+    <p class="card-sub">Total focus minutes by hour of the day, across the selected range.</p>
+    <div class="chart-host" id="chart-hourly-host">
+      <div class="chart-tooltip" id="tip-hourly" role="status" aria-live="polite" hidden></div>
+    </div>
+    <details class="table-view">
+      <summary>Data table</summary>
+      <div class="table-scroll">
+        <table id="table-hourly">
+          <caption class="sr-only">Focus minutes by hour of day</caption>
+          <thead><tr><th scope="col">Hour</th><th scope="col">Minutes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="tasks-title">
+    <h2 id="tasks-title" class="card-title">Focus time by task</h2>
+    <p class="card-sub">Top tasks in range. Everything past the seventh is rolled into “Other”.</p>
+    <div class="chart-host" id="chart-tasks-host">
+      <div class="chart-tooltip" id="tip-tasks" role="status" aria-live="polite" hidden></div>
+    </div>
+    <details class="table-view">
+      <summary>Data table</summary>
+      <div class="table-scroll">
+        <table id="table-tasks">
+          <caption class="sr-only">Focus minutes by task</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">Minutes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="recent-title">
+    <h2 id="recent-title" class="card-title">Recent sessions</h2>
+    <div class="table-scroll">
+      <table id="table-recent">
+        <caption class="sr-only">The most recent recorded sessions</caption>
+        <thead>
+          <tr>
+            <th scope="col">Started</th><th scope="col">Type</th><th scope="col">Task</th>
+            <th scope="col">Length</th><th scope="col">Finished</th><th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tz-title">
+    <h2 id="tz-title" class="card-title">Timezone</h2>
+    <p class="card-sub">Days and hours are bucketed in this zone. Changing it re-buckets your history; nothing is lost.</p>
+    <form class="inline-form" id="tz-form">
+      <label class="sr-only" for="tz-input">IANA timezone</label>
+      <input class="input" id="tz-input" type="text" maxlength="64" autocomplete="off"
+             placeholder="Europe/London" spellcheck="false">
+      <button type="submit" class="btn btn-save">Save</button>
+      <button type="button" class="btn btn-neutral" id="tz-detect">Use browser zone</button>
+    </form>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='api.js') }}"></script>
+<script src="{{ url_for('static', filename='charts.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+{% endblock %}

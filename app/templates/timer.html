@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Timer · Pomodoro{% endblock %}
+
+{% block content %}
+<div class="timer-layout">
+
+  <section class="card timer-card" aria-labelledby="timer-heading">
+    <h1 id="timer-heading" class="sr-only">Pomodoro timer</h1>
+
+    <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+      <button type="button" class="mode-tab" role="tab" data-mode="focus"
+              aria-selected="true" id="tab-focus">Focus</button>
+      <button type="button" class="mode-tab" role="tab" data-mode="short_break"
+              aria-selected="false" id="tab-short">Short break</button>
+      <button type="button" class="mode-tab" role="tab" data-mode="long_break"
+              aria-selected="false" id="tab-long">Long break</button>
+    </div>
+
+    <p class="timer-value" id="time-display" role="timer" aria-live="off">25:00</p>
+    <p class="timer-caption" id="timer-caption">Focus block · not started</p>
+
+    <div class="meter" role="progressbar" aria-labelledby="timer-heading"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+      <div class="meter-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="timer-controls">
+      <button type="button" class="btn btn-primary btn-lg" id="btn-start">Start</button>
+      <button type="button" class="btn btn-neutral" id="btn-reset">Reset</button>
+      <button type="button" class="btn btn-neutral" id="btn-skip">Skip</button>
+    </div>
+
+    <p class="cycle-note" id="cycle-note">Session 1 of 4 before a long break</p>
+  </section>
+
+  <section class="card" aria-labelledby="task-heading">
+    <h2 id="task-heading" class="card-title">Task</h2>
+    <p class="card-sub">Completed focus blocks are credited to whatever is selected here.</p>
+
+    <label class="sr-only" for="task-select">Current task</label>
+    <select id="task-select" class="input">
+      <option value="">No task</option>
+    </select>
+
+    <form class="inline-form" id="task-form">
+      <label class="sr-only" for="task-title">New task name</label>
+      <input class="input" id="task-title" name="title" type="text" maxlength="120"
+             placeholder="Add a task…" autocomplete="off">
+      <button type="submit" class="btn btn-save">Add</button>
+    </form>
+
+    <ul class="task-list" id="task-list"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="today-heading">
+    <h2 id="today-heading" class="card-title">Today</h2>
+    <dl class="mini-stats" id="today-stats">
+      <div class="mini-stat"><dt>Focus time</dt><dd id="stat-today-minutes">—</dd></div>
+      <div class="mini-stat"><dt>Blocks done</dt><dd id="stat-today-sessions">—</dd></div>
+      <div class="mini-stat"><dt>Day streak</dt><dd id="stat-streak">—</dd></div>
+    </dl>
+    <p class="card-sub">
+      <a href="{{ url_for('main.dashboard_page') }}">See full analytics →</a>
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="card-title">Settings</h2>
+    <div class="settings-grid">
+      <label for="dur-focus">Focus (min)</label>
+      <input class="input" id="dur-focus" type="number" min="1" max="240" step="1" value="25">
+
+      <label for="dur-short">Short break (min)</label>
+      <input class="input" id="dur-short" type="number" min="1" max="60" step="1" value="5">
+
+      <label for="dur-long">Long break (min)</label>
+      <input class="input" id="dur-long" type="number" min="1" max="120" step="1" value="15">
+
+      <label for="cycle-length">Blocks before long break</label>
+      <input class="input" id="cycle-length" type="number" min="2" max="12" step="1" value="4">
+    </div>
+
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="opt-autostart-break"> Auto-start breaks</label>
+      <label class="toggle"><input type="checkbox" id="opt-autostart-focus"> Auto-start next focus block</label>
+      <label class="toggle"><input type="checkbox" id="opt-sound" checked> Chime when a block ends</label>
+      <label class="toggle"><input type="checkbox" id="opt-notify"> Desktop notification</label>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='api.js') }}"></script>
+<script src="{{ url_for('static', filename='timer.js') }}" defer></script>
+{% endblock %}

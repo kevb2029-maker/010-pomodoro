@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Pomodoro">
+  <rect width="32" height="32" rx="7" fill="#F5F0E8"/>
+  <circle cx="16" cy="18" r="10" fill="#8B4513"/>
+  <path d="M16 12v6l4 2" fill="none" stroke="#F5F0E8" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 6c1.5-1.6 4.5-1.6 6 0" fill="none" stroke="#5A7A3A"
+        stroke-width="2.4" stroke-linecap="round"/>
+</svg>
